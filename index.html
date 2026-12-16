@@ -21,12 +21,14 @@
 
         /* 上方導覽列 */
         header {
-            height: 75px;
+            min-height: 75px;
             background-color: white;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 5%;
+            padding: 10px 5%;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         /* Logo */
@@ -60,11 +62,14 @@
         }
 
         nav a {
+            display: block;
             text-decoration: none;
             color: #444;
             padding: 9px 15px;
             border-radius: 20px;
             font-size: 15px;
+            white-space: nowrap;
+            cursor: pointer;
         }
 
         nav a:hover,
@@ -73,7 +78,45 @@
             color: white;
         }
 
-        /* 首頁滿版主視覺 */
+        /* 下拉選單 */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 150px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px #00000025;
+            z-index: 1000;
+            padding: 5px 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 12px 10px;
+            border-radius: 0;
+            white-space: nowrap;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: #416d8e;
+            color: white;
+        }
+
+        /* 滑鼠移到地區時顯示子選單 */
+        .dropdown:hover .dropdown-menu,
+        .dropdown:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        /* 首頁主視覺 */
         .banner {
             width: 100%;
             height: 400px;
@@ -81,13 +124,12 @@
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* 圖片上的文字 */
+        /* 主視覺文字 */
         .banner-text {
             text-align: center;
             color: white;
@@ -122,6 +164,7 @@
             gap: 20px;
         }
 
+        /* 地區卡片 */
         .region-card {
             background-color: white;
             border-radius: 14px;
@@ -228,11 +271,46 @@
         </div>
 
         <nav>
+
+            <!-- 首頁 -->
             <a href="index.html" class="active">首頁</a>
-            <a href="north.html">北部</a>
-            <a href="central.html">中部</a>
-            <a href="south.html">南部</a>
-            <a href="east.html">東部</a>
+
+            <!-- 北部 -->
+            <div class="dropdown">
+                <a href="#" onclick="return false;">北部</a>
+                <div class="dropdown-menu">
+                    <a href="dihua.html">大稻埕迪化街</a>
+                    <a href="jiufen.html">九份老街</a>
+                </div>
+            </div>
+
+            <!-- 中部 -->
+            <div class="dropdown">
+                <a href="#" onclick="return false;">中部</a>
+                <div class="dropdown-menu">
+                    <a href="lukang.html">鹿港老街</a>
+                    <a href="xiluo.html">西螺延平老街</a>
+                </div>
+            </div>
+
+            <!-- 南部 -->
+            <div class="dropdown">
+                <a href="#" onclick="return false;">南部</a>
+                <div class="dropdown-menu">
+                    <a href="anping.html">安平老街</a>
+                    <a href="qishan.html">旗山老街</a>
+                </div>
+            </div>
+
+            <!-- 東部 -->
+            <div class="dropdown">
+                <a href="#" onclick="return false;">東部</a>
+                <div class="dropdown-menu">
+                    <a href="fenglin.html">鳳林舊街</a>
+                    <a href="guanshan.html">關山老街</a>
+                </div>
+            </div>
+
         </nav>
 
     </header>
@@ -247,7 +325,7 @@
 
     </section>
 
-    <!-- 地區選擇 -->
+    <!-- 選擇地區 -->
     <section class="regions" id="regions">
 
         <h2>◆ 選擇地區 ◆</h2>
@@ -280,7 +358,7 @@
 
             <!-- 東部 -->
             <div class="region-card">
-                <img src="images/d.jpg" alt="東部歷史街區">
+                <img src="images/d.jpg" alt="東部老街">
                 <h3>東部</h3>
                 <p>鳳林舊街・關山老街</p>
                 <a href="east.html">前往探索 →</a>
